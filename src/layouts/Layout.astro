@@ -16,10 +16,29 @@ const {
 <!doctype html>
 <html lang="en">
   <head>
+    <script is:inline>
+      (() => {
+        const storageKey = 'matfolio-theme';
+        const root = document.documentElement;
+
+        try {
+          const savedTheme = localStorage.getItem(storageKey);
+          const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          const theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : systemTheme;
+
+          root.dataset.theme = theme;
+          root.style.colorScheme = theme;
+        } catch {
+          root.dataset.theme = 'dark';
+          root.style.colorScheme = 'dark';
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#10100e" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
@@ -30,6 +49,26 @@ const {
       import '@m3e/web/card';
       import '@m3e/web/chips';
       import '@m3e/web/divider';
+
+      const storageKey = 'matfolio-theme';
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      const applyTheme = (theme: 'light' | 'dark') => {
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        themeColor?.setAttribute('content', theme === 'dark' ? '#10100e' : '#f7f3ea');
+        toggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+      };
+
+      toggle?.addEventListener('click', () => {
+        const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem(storageKey, nextTheme);
+        applyTheme(nextTheme);
+      });
+
+      applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
     </script>
   </body>
 </html>

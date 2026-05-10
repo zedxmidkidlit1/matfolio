@@ -1,21 +1,38 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light dark;
   --bg: #10100e;
   --surface: #191917;
   --surface-2: #22221f;
   --line: rgba(255, 255, 255, 0.12);
   --text: #f4f0e8;
   --muted: #b8b1a6;
+  --nav-muted: rgba(244, 240, 232, 0.64);
+  --subtle: rgba(255, 255, 255, 0.08);
+  --panel: rgba(255, 255, 255, 0.05);
+  --panel-strong: rgba(0, 0, 0, 0.22);
+  --chip-bg: rgba(255, 255, 255, 0.08);
+  --header-bg: rgba(18, 18, 16, 0.74);
+  --header-shadow: rgba(0, 0, 0, 0.2);
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --hero-accent: rgba(231, 255, 79, 0.18);
+  --hero-accent-2: rgba(110, 231, 216, 0.16);
+  --card-gradient-from: rgba(255, 255, 255, 0.1);
+  --card-gradient-to: rgba(255, 255, 255, 0.03);
+  --card-base: rgba(17, 17, 15, 0.76);
+  --card-shadow: rgba(0, 0, 0, 0.3);
   --accent: #e7ff4f;
+  --accent-ink: #10100e;
   --accent-2: #6ee7d8;
   --warm: #ff9c66;
   --m3e-sys-color-primary: var(--accent);
-  --m3e-sys-color-on-primary: #10100e;
+  --m3e-sys-color-on-primary: var(--accent-ink);
   --m3e-sys-color-secondary-container: rgba(231, 255, 79, 0.16);
   --m3e-sys-color-on-secondary-container: var(--text);
   --m3e-sys-color-surface-container-low: rgba(255, 255, 255, 0.06);
+  --m3e-sys-color-surface: var(--surface);
+  --m3e-sys-color-on-surface: var(--text);
   --m3e-sys-color-outline: rgba(255, 255, 255, 0.16);
   --m3e-button-label-text-font-weight: 760;
   --m3e-button-label-text-tracking: 0;
@@ -26,6 +43,49 @@
   --m3e-outlined-card-outline-color: rgba(255, 255, 255, 0.12);
   --m3e-chip-container-shape: 999px;
   --m3e-chip-label-text-tracking: 0;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f3ea;
+  --surface: #fffdf7;
+  --surface-2: #ece5d8;
+  --line: rgba(37, 36, 31, 0.13);
+  --text: #171713;
+  --muted: #625f55;
+  --nav-muted: rgba(23, 23, 19, 0.62);
+  --subtle: rgba(23, 23, 19, 0.07);
+  --panel: rgba(255, 255, 255, 0.68);
+  --panel-strong: rgba(255, 255, 255, 0.58);
+  --chip-bg: rgba(23, 23, 19, 0.07);
+  --header-bg: rgba(255, 253, 247, 0.76);
+  --header-shadow: rgba(37, 36, 31, 0.12);
+  --grid-line: rgba(37, 36, 31, 0.055);
+  --hero-accent: rgba(178, 205, 0, 0.22);
+  --hero-accent-2: rgba(0, 155, 139, 0.14);
+  --card-gradient-from: rgba(255, 255, 255, 0.86);
+  --card-gradient-to: rgba(255, 255, 255, 0.48);
+  --card-base: rgba(255, 253, 247, 0.76);
+  --card-shadow: rgba(37, 36, 31, 0.14);
+  --accent: #324400;
+  --accent-ink: #f7ffd1;
+  --accent-2: #00796d;
+  --warm: #9c4a1e;
+  --m3e-sys-color-primary: var(--accent);
+  --m3e-sys-color-on-primary: var(--accent-ink);
+  --m3e-sys-color-secondary-container: rgba(50, 68, 0, 0.12);
+  --m3e-sys-color-on-secondary-container: var(--text);
+  --m3e-sys-color-surface-container-low: rgba(23, 23, 19, 0.05);
+  --m3e-sys-color-surface: var(--surface);
+  --m3e-sys-color-on-surface: var(--text);
+  --m3e-sys-color-outline: rgba(37, 36, 31, 0.16);
+  --m3e-filled-card-container-color: rgba(255, 255, 255, 0.68);
+  --m3e-outlined-card-container-color: rgba(255, 255, 255, 0.42);
+  --m3e-outlined-card-outline-color: rgba(37, 36, 31, 0.13);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -47,10 +107,10 @@
     margin: 0;
     overflow-x: clip;
     background:
-      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      radial-gradient(circle at 20% 8%, rgba(231, 255, 79, 0.18), transparent 28rem),
-      radial-gradient(circle at 86% 18%, rgba(110, 231, 216, 0.16), transparent 24rem),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      radial-gradient(circle at 20% 8%, var(--hero-accent), transparent 28rem),
+      radial-gradient(circle at 86% 18%, var(--hero-accent-2), transparent 24rem),
       var(--bg);
     background-size: 48px 48px, 48px 48px, auto, auto, auto;
     color: var(--text);
@@ -90,14 +150,43 @@
   .mesh-card {
     border: 1px solid var(--line);
     background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
-      rgba(17, 17, 15, 0.76);
-    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.3);
+      linear-gradient(135deg, var(--card-gradient-from), var(--card-gradient-to)),
+      var(--card-base);
+    box-shadow: 0 28px 90px var(--card-shadow);
     backdrop-filter: blur(22px);
   }
 
   .icon-link {
-    @apply grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent)];
+    @apply grid size-10 place-items-center rounded-full border border-[color:var(--line)] bg-[color:var(--panel)] text-[color:var(--muted)] transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent)];
+  }
+
+  .theme-toggle {
+    @apply grid size-10 place-items-center rounded-full border transition;
+    border-color: var(--line);
+    background: var(--panel);
+    color: var(--text);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .theme-icon {
+    grid-area: 1 / 1;
+    transition: opacity 160ms ease, transform 160ms ease;
+  }
+
+  [data-theme="light"] .theme-icon-sun,
+  [data-theme="dark"] .theme-icon-moon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+
+  [data-theme="light"] .theme-icon-moon,
+  [data-theme="dark"] .theme-icon-sun {
+    opacity: 0;
+    transform: rotate(-24deg) scale(0.72);
   }
 
   .project-card {

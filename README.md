@@ -18,6 +18,7 @@ The project is intentionally small and production-oriented. It gives you a clean
 - Single-page professional portfolio layout
 - Responsive hero, selected projects, stack, process, and contact sections
 - M3E component integration with scoped theme tokens
+- Dark/light theme support with early theme bootstrapping to reduce FOUC
 - Dark visual system with high-contrast accent color
 - Static build output suitable for GitHub Pages, Netlify, Vercel, or any static host
 - Clean project data separated in `src/data/portfolio.ts`
