@@ -1,0 +1,35 @@
+---
+import '@fontsource-variable/geist/index.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Matfolio | Personal Portfolio',
+  description = 'A personal portfolio built with Astro, Tailwind CSS, and M3E Web Components.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '@m3e/web/button';
+      import '@m3e/web/card';
+      import '@m3e/web/chips';
+      import '@m3e/web/divider';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #10100e;
+  --surface: #191917;
+  --surface-2: #22221f;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f4f0e8;
+  --muted: #b8b1a6;
+  --accent: #e7ff4f;
+  --accent-2: #6ee7d8;
+  --warm: #ff9c66;
+  --m3e-sys-color-primary: var(--accent);
+  --m3e-sys-color-on-primary: #10100e;
+  --m3e-sys-color-secondary-container: rgba(231, 255, 79, 0.16);
+  --m3e-sys-color-on-secondary-container: var(--text);
+  --m3e-sys-color-surface-container-low: rgba(255, 255, 255, 0.06);
+  --m3e-sys-color-outline: rgba(255, 255, 255, 0.16);
+  --m3e-button-label-text-font-weight: 760;
+  --m3e-button-label-text-tracking: 0;
+  --m3e-card-shape: 8px;
+  --m3e-card-padding: 0;
+  --m3e-filled-card-container-color: rgba(255, 255, 255, 0.06);
+  --m3e-outlined-card-container-color: rgba(255, 255, 255, 0.03);
+  --m3e-outlined-card-outline-color: rgba(255, 255, 255, 0.12);
+  --m3e-chip-container-shape: 999px;
+  --m3e-chip-label-text-tracking: 0;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: clip;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      radial-gradient(circle at 20% 8%, rgba(231, 255, 79, 0.18), transparent 28rem),
+      radial-gradient(circle at 86% 18%, rgba(110, 231, 216, 0.16), transparent 24rem),
+      var(--bg);
+    background-size: 48px 48px, 48px 48px, auto, auto, auto;
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: rgba(231, 255, 79, 0.28);
+    color: var(--text);
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-6xl px-4;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+  }
+
+  .section-title {
+    @apply text-3xl font-black leading-[0.98] md:text-5xl;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .mesh-card {
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)),
+      rgba(17, 17, 15, 0.76);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(22px);
+  }
+
+  .icon-link {
+    @apply grid size-10 place-items-center rounded-full border border-white/10 bg-white/5 text-white/70 transition hover:border-[color:var(--accent)] hover:text-[color:var(--accent)];
+  }
+
+  .project-card {
+    --m3e-card-padding: 0;
+    display: block;
+    height: 100%;
+  }
+
+  .project-card::part(container) {
+    height: 100%;
+  }
+}
