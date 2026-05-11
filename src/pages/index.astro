@@ -1,179 +1,536 @@
 ---
 import {
   ArrowDown,
-  ArrowRight,
   BadgeCheck,
   Code,
+  Download,
   Mail,
-  Sparkles,
-  Zap,
 } from '@lucide/astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Layout from '../layouts/Layout.astro';
 import { process, profile, projects, skills, stats } from '../data/portfolio';
+
+const componentTags = [
+  'app-bar',
+  'autocomplete',
+  'avatar',
+  'badge',
+  'bottom-sheet',
+  'breadcrumb',
+  'button',
+  'button-group',
+  'calendar',
+  'card',
+  'checkbox',
+  'chips',
+  'content-pane',
+  'datepicker',
+  'dialog',
+  'divider',
+  'drawer-container',
+  'expansion-panel',
+  'fab',
+  'fab-menu',
+  'form-field',
+  'heading',
+  'icon',
+  'icon-button',
+  'list',
+  'loading-indicator',
+  'menu',
+  'nav-bar',
+  'nav-menu',
+  'nav-rail',
+  'option',
+  'paginator',
+  'progress-indicator',
+  'radio-group',
+  'search',
+  'segmented-button',
+  'select',
+  'shape',
+  'skeleton',
+  'slide-group',
+  'slider',
+  'snackbar',
+  'split-button',
+  'split-pane',
+  'stepper',
+  'switch',
+  'tabs',
+  'textarea-autosize',
+  'theme',
+  'toc',
+  'toolbar',
+  'tooltip',
+  'tree',
+];
 ---
 
-<Layout>
-  <Header />
+<Layout title="Matfolio | M3E Portfolio System">
+  <m3e-theme>
+    <Header />
 
-  <main>
-    <section class="shell flex min-h-screen items-end pb-16 pt-32 md:pb-20 md:pt-40">
-      <div class="grid w-full gap-10 lg:grid-cols-[1fr_0.72fr] lg:items-end">
-        <div class="max-w-4xl">
-          <p class="eyebrow mb-7">Astro + TailwindCSS + M3E</p>
-          <h1 class="text-6xl font-black leading-[0.88] tracking-normal text-[color:var(--text)] md:text-8xl">
-            Portfolio for precise product interfaces.
-          </h1>
-          <p class="mt-8 max-w-2xl text-lg leading-8 text-[color:var(--muted)] md:text-xl">
-            {profile.summary}
-          </p>
+    <m3e-drawer-container class="portfolio-shell" start start-mode="side" start-divider end-mode="modal">
+      <aside slot="start" class="portfolio-drawer">
+        <m3e-nav-rail id="portfolio-rail" mode="auto" class="hidden lg:flex">
+          <m3e-icon-button toggle aria-label="Expand navigation">
+            <m3e-icon name="menu"></m3e-icon>
+            <m3e-icon slot="selected" name="menu_open"></m3e-icon>
+            <m3e-nav-rail-toggle for="portfolio-rail"></m3e-nav-rail-toggle>
+          </m3e-icon-button>
+          <m3e-fab size="small" href="#contact">
+            <m3e-icon name="edit"></m3e-icon>
+            <span slot="label">Brief</span>
+          </m3e-fab>
+          <m3e-nav-item selected href="#feed"><m3e-icon slot="icon" name="dashboard"></m3e-icon>Feed</m3e-nav-item>
+          <m3e-nav-item href="#list-detail"><m3e-icon slot="icon" name="view_sidebar"></m3e-icon>List detail</m3e-nav-item>
+          <m3e-nav-item href="#supporting"><m3e-icon slot="icon" name="dock_to_right"></m3e-icon>Supporting pane</m3e-nav-item>
+          <m3e-nav-item href="#components"><m3e-icon slot="icon" name="widgets"></m3e-icon>Components</m3e-nav-item>
+        </m3e-nav-rail>
 
-          <div class="mt-9 flex flex-wrap items-center gap-3">
-            <m3e-button href="#work" variant="filled" size="large">
-              See work
-              <ArrowDown slot="trailing-icon" size={18} />
-            </m3e-button>
-            <m3e-button href={`mailto:${profile.email}`} variant="outlined" size="large">
+        <m3e-nav-menu class="drawer-menu">
+          <m3e-nav-menu-item-group>
+            <m3e-heading slot="label" variant="label" size="large">Portfolio</m3e-heading>
+            <m3e-nav-menu-item selected href="#feed">
+              <m3e-icon slot="icon" name="dashboard"></m3e-icon>
+              <span slot="label">Feed layout</span>
+              <m3e-badge slot="badge" value="3"></m3e-badge>
+            </m3e-nav-menu-item>
+            <m3e-nav-menu-item href="#list-detail">
+              <m3e-icon slot="icon" name="view_sidebar"></m3e-icon>
+              <span slot="label">List detail</span>
+            </m3e-nav-menu-item>
+            <m3e-nav-menu-item open>
+              <m3e-icon slot="icon" name="widgets"></m3e-icon>
+              <span slot="label">M3E system</span>
+              <m3e-nav-menu-item href="#components">
+                <m3e-icon slot="icon" name="extension"></m3e-icon>
+                <span slot="label">Components</span>
+              </m3e-nav-menu-item>
+              <m3e-nav-menu-item href="#contact">
+                <m3e-icon slot="icon" name="mail"></m3e-icon>
+                <span slot="label">Contact</span>
+              </m3e-nav-menu-item>
+            </m3e-nav-menu-item>
+          </m3e-nav-menu-item-group>
+        </m3e-nav-menu>
+      </aside>
+
+      <main id="page-scroll" class="page-scroll">
+        <m3e-app-bar for="page-scroll" size="medium" class="app-surface">
+          <m3e-avatar slot="leading" label="M"></m3e-avatar>
+          <span slot="title">{profile.name}</span>
+          <span slot="subtitle">Canonical M3E portfolio system</span>
+          <div slot="trailing" class="flex items-center gap-2">
+            <m3e-icon-button aria-label="Open command menu">
+              <m3e-icon name="more_vert"></m3e-icon>
+              <m3e-menu-trigger for="command-menu"></m3e-menu-trigger>
+            </m3e-icon-button>
+            <m3e-button href={`mailto:${profile.email}`} variant="filled" size="small">
               Contact
-              <Mail slot="trailing-icon" size={18} />
+              <Mail slot="trailing-icon" size={16} />
             </m3e-button>
           </div>
-        </div>
+        </m3e-app-bar>
 
-        <aside class="mesh-card rounded-lg p-4">
-          <div class="rounded-lg border border-[color:var(--line)] bg-[color:var(--panel-strong)] p-5">
-            <div class="mb-8 flex items-center justify-between gap-4">
-              <div>
-                <p class="text-sm text-[color:var(--muted)]">Currently</p>
-                <h2 class="mt-1 text-xl font-bold text-[color:var(--text)]">{profile.role}</h2>
-              </div>
-              <span class="grid size-12 place-items-center rounded-lg bg-[color:var(--accent)] text-[color:var(--accent-ink)]">
-                <Sparkles size={21} />
-              </span>
-            </div>
+        <m3e-menu id="command-menu">
+          <m3e-menu-item><m3e-icon slot="icon" name="download"></m3e-icon>Download resume</m3e-menu-item>
+          <m3e-menu-item-checkbox checked>Availability visible</m3e-menu-item-checkbox>
+          <m3e-menu-item-radio checked>Compact view</m3e-menu-item-radio>
+          <m3e-menu-item-group>
+            <span slot="label">Routes</span>
+            <m3e-menu-item><m3e-menu-trigger for="layout-menu">Canonical layouts</m3e-menu-trigger></m3e-menu-item>
+          </m3e-menu-item-group>
+        </m3e-menu>
+        <m3e-menu id="layout-menu">
+          <m3e-menu-item>Feed</m3e-menu-item>
+          <m3e-menu-item>List detail</m3e-menu-item>
+          <m3e-menu-item>Supporting pane</m3e-menu-item>
+        </m3e-menu>
 
-            <div class="grid grid-cols-3 gap-3">
-              {
-                stats.map((stat) => (
-                  <div class="rounded-lg border border-[color:var(--line)] bg-[color:var(--panel)] p-4">
+        <section class="shell hero-grid pb-12 pt-28 md:pt-32">
+          <div>
+            <m3e-breadcrumb>
+              <m3e-breadcrumb-item href="/">Home</m3e-breadcrumb-item>
+              <m3e-breadcrumb-item-button>Portfolio</m3e-breadcrumb-item-button>
+              <m3e-breadcrumb-item>2026</m3e-breadcrumb-item>
+            </m3e-breadcrumb>
+
+            <p class="eyebrow mt-7">M3E Canonical Portfolio</p>
+            <h1 class="mt-6 text-6xl font-black leading-[0.88] tracking-normal text-[color:var(--text)] md:text-8xl">
+              A portfolio that behaves like a product workspace.
+            </h1>
+            <p class="mt-8 max-w-2xl text-lg leading-8 text-[color:var(--muted)] md:text-xl">
+              {profile.summary}
+            </p>
+
+            <m3e-button-group class="mt-9">
+              <m3e-button href="#feed" variant="filled" size="large">
+                Explore layouts
+                <ArrowDown slot="trailing-icon" size={18} />
+              </m3e-button>
+              <m3e-button href="#components" variant="outlined" size="large">
+                M3E components
+                <Code slot="trailing-icon" size={18} />
+              </m3e-button>
+              <m3e-split-button variant="tonal" size="large">
+                Resume
+                <Download slot="trailing-icon" size={18} />
+              </m3e-split-button>
+            </m3e-button-group>
+          </div>
+
+          <m3e-card variant="elevated" class="hero-control-card">
+            <div class="p-5">
+              <m3e-toolbar>
+                <m3e-icon-button aria-label="Portfolio status"><m3e-icon name="bolt"></m3e-icon></m3e-icon-button>
+                <m3e-heading variant="title" size="medium">Operating status</m3e-heading>
+                <m3e-badge value="Live"></m3e-badge>
+              </m3e-toolbar>
+              <div class="mt-5 grid grid-cols-3 gap-3">
+                {stats.map((stat) => (
+                  <m3e-content-pane>
                     <p class="text-2xl font-black text-[color:var(--text)]">{stat.value}</p>
                     <p class="mt-2 text-xs leading-5 text-[color:var(--muted)]">{stat.label}</p>
-                  </div>
-                ))
-              }
+                  </m3e-content-pane>
+                ))}
+              </div>
+              <m3e-linear-progress-indicator class="mt-5" value="0.86"></m3e-linear-progress-indicator>
+              <div class="mt-5 flex items-center gap-3">
+                <m3e-circular-progress-indicator value="0.72"></m3e-circular-progress-indicator>
+                <m3e-loading-indicator></m3e-loading-indicator>
+                <p class="text-sm text-[color:var(--muted)]">Static-first build with interactive M3E islands.</p>
+              </div>
             </div>
+          </m3e-card>
+        </section>
+
+        <section id="feed" class="shell canonical-section scroll-mt-28">
+          <div class="section-kicker">
+            <p class="eyebrow">Canonical layout 01</p>
+            <h2 class="section-title">Feed layout for selected work.</h2>
           </div>
-        </aside>
-      </div>
-    </section>
+          <div class="feed-layout">
+            {projects.map((project, index) => (
+              <m3e-card class="project-card feed-card" variant={index === 0 ? 'elevated' : 'outlined'} actionable>
+                <article class="flex h-full flex-col p-6">
+                  <div class="mb-7 flex items-start justify-between gap-4">
+                    <m3e-avatar label={project.name[0]}></m3e-avatar>
+                    <m3e-badge value={project.year}></m3e-badge>
+                  </div>
+                  <m3e-heading variant="headline" size="small">{project.name}</m3e-heading>
+                  <p class="mt-3 grow text-sm leading-7 text-[color:var(--muted)]">{project.description}</p>
+                  <m3e-chip-set class="mt-6" role="group" aria-label={`${project.name} tags`}>
+                    {project.tags.map((tag) => <m3e-assist-chip variant="outlined">{tag}</m3e-assist-chip>)}
+                  </m3e-chip-set>
+                </article>
+              </m3e-card>
+            ))}
+          </div>
+          <m3e-nav-bar class="mobile-canonical-nav" mode="compact">
+            <m3e-nav-item selected href="#feed"><m3e-icon slot="icon" name="dashboard"></m3e-icon>Feed</m3e-nav-item>
+            <m3e-nav-item href="#list-detail"><m3e-icon slot="icon" name="view_sidebar"></m3e-icon>Detail</m3e-nav-item>
+            <m3e-nav-item href="#supporting"><m3e-icon slot="icon" name="dock_to_right"></m3e-icon>Pane</m3e-nav-item>
+          </m3e-nav-bar>
+        </section>
 
-    <section id="work" class="shell scroll-mt-28 py-16 md:py-24">
-      <div class="mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-        <div>
-          <p class="eyebrow mb-4">Selected work</p>
-          <h2 class="section-title max-w-3xl">Clean systems, strong hierarchy, fast delivery.</h2>
-        </div>
-        <m3e-button href="#contact" variant="tonal">
-          Start a project
-          <ArrowRight slot="trailing-icon" size={18} />
-        </m3e-button>
-      </div>
+        <section id="list-detail" class="shell canonical-section scroll-mt-28">
+          <div class="section-kicker">
+            <p class="eyebrow">Canonical layout 02</p>
+            <h2 class="section-title">List-detail layout for case study reading.</h2>
+          </div>
+          <m3e-split-pane class="list-detail-layout">
+            <m3e-content-pane slot="start" class="detail-list-pane">
+              <m3e-search-bar placeholder="Search case studies"></m3e-search-bar>
+              <m3e-search-view>
+                <m3e-option>Studio Ledger</m3e-option>
+                <m3e-option>Signal School</m3e-option>
+                <m3e-option>Market Pulse</m3e-option>
+              </m3e-search-view>
+              <m3e-selection-list class="mt-4">
+                {projects.map((project, index) => (
+                  <m3e-list-option selected={index === 0}>
+                    <m3e-icon slot="icon" name="article"></m3e-icon>
+                    {project.name}
+                    <span slot="supporting-text">{project.type}</span>
+                  </m3e-list-option>
+                ))}
+              </m3e-selection-list>
+            </m3e-content-pane>
+            <m3e-content-pane class="detail-main-pane">
+              <m3e-tabs variant="primary" stretch>
+                <m3e-tab selected for="overview"><m3e-icon slot="icon" name="analytics"></m3e-icon>Overview</m3e-tab>
+                <m3e-tab for="stack-panel"><m3e-icon slot="icon" name="terminal"></m3e-icon>Stack</m3e-tab>
+                <m3e-tab for="delivery"><m3e-icon slot="icon" name="task_alt"></m3e-icon>Delivery</m3e-tab>
+                <m3e-tab-panel id="overview">
+                  <p class="panel-copy">Studio Ledger demonstrates a dense portfolio case study with calm hierarchy, responsive information architecture, and M3E interactive states.</p>
+                </m3e-tab-panel>
+                <m3e-tab-panel id="stack-panel">
+                  <m3e-chip-set>{skills.slice(0, 5).map((skill) => <m3e-chip>{skill}</m3e-chip>)}</m3e-chip-set>
+                </m3e-tab-panel>
+                <m3e-tab-panel id="delivery">
+                  <m3e-stepper>
+                    <m3e-step selected>Discovery</m3e-step>
+                    <m3e-step>Prototype</m3e-step>
+                    <m3e-step>Ship</m3e-step>
+                    <m3e-step-panel>Audience, scope, risk, and content model.</m3e-step-panel>
+                    <m3e-step-panel>Responsive M3E component composition.</m3e-step-panel>
+                    <m3e-step-panel>Check, build, measure, deploy.</m3e-step-panel>
+                    <m3e-stepper-previous>Back</m3e-stepper-previous>
+                    <m3e-stepper-next>Next</m3e-stepper-next>
+                    <m3e-stepper-reset>Reset</m3e-stepper-reset>
+                  </m3e-stepper>
+                </m3e-tab-panel>
+              </m3e-tabs>
+            </m3e-content-pane>
+          </m3e-split-pane>
+        </section>
 
-      <div class="grid gap-4 md:grid-cols-3">
-        {
-          projects.map((project) => (
-            <m3e-card class="project-card" variant="outlined">
-              <article class="flex h-full flex-col p-6">
-                <div class="mb-8 flex items-center justify-between gap-4">
-                  <span class="rounded-full bg-[color:var(--chip-bg)] px-3 py-1 text-xs font-semibold text-[color:var(--muted)]">{project.type}</span>
-                  <span class="text-sm font-bold text-[color:var(--accent)]">{project.year}</span>
-                </div>
-                <h3 class="text-2xl font-black text-[color:var(--text)]">{project.name}</h3>
-                <p class="mt-4 grow text-sm leading-7 text-[color:var(--muted)]">{project.description}</p>
-                <m3e-chip-set class="mt-7" role="group" aria-label={`${project.name} tags`}>
-                  {project.tags.map((tag) => (
-                    <m3e-assist-chip variant="outlined">{tag}</m3e-assist-chip>
+        <section id="supporting" class="shell canonical-section scroll-mt-28">
+          <div class="section-kicker">
+            <p class="eyebrow">Canonical layout 03</p>
+            <h2 class="section-title">Supporting pane for decisions and controls.</h2>
+          </div>
+          <div class="supporting-pane-layout">
+            <m3e-card variant="filled" class="support-main">
+              <div class="p-6">
+                <m3e-heading variant="headline" size="small">Delivery process</m3e-heading>
+                <m3e-accordion class="mt-5" multi>
+                  {process.map((item) => (
+                    <m3e-expansion-panel>
+                      <m3e-expansion-header>
+                        <span slot="start">{item.step}</span>
+                        {item.title}
+                      </m3e-expansion-header>
+                      <p>{item.body}</p>
+                      <div slot="actions">
+                        <m3e-button variant="text">Review</m3e-button>
+                      </div>
+                    </m3e-expansion-panel>
                   ))}
-                </m3e-chip-set>
-              </article>
+                </m3e-accordion>
+              </div>
             </m3e-card>
-          ))
-        }
-      </div>
-    </section>
-
-    <section id="stack" class="shell scroll-mt-28 py-16 md:py-24">
-      <div class="grid gap-8 lg:grid-cols-[0.7fr_1fr]">
-        <div>
-          <p class="eyebrow mb-4">Stack</p>
-          <h2 class="section-title">A lean setup for fast personal sites.</h2>
-          <p class="mt-5 max-w-xl leading-8 text-[color:var(--muted)]">
-            Astro handles static performance, Tailwind keeps styling close to the interface, and M3E supplies native
-            Material-inspired web components without a framework lock-in.
-          </p>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="mesh-card rounded-lg p-6">
-            <Code class="mb-6 text-[color:var(--accent)]" size={28} />
-            <h3 class="text-xl font-black text-[color:var(--text)]">Implementation</h3>
-            <p class="mt-3 text-sm leading-7 text-[color:var(--muted)]">Strict TypeScript, componentized Astro pages, and CSS variables for M3E theming.</p>
+            <m3e-content-pane class="support-pane">
+              <m3e-heading variant="title" size="large">Project controls</m3e-heading>
+              <m3e-divider class="my-4"></m3e-divider>
+              <m3e-form-field>
+                <label slot="label" for="scope-input">Scope search</label>
+                <input id="scope-input" value="Design system" />
+              </m3e-form-field>
+              <m3e-autocomplete for="scope-input" auto-activate>
+                <m3e-option>Design system</m3e-option>
+                <m3e-option>Portfolio</m3e-option>
+                <m3e-option>Landing page</m3e-option>
+              </m3e-autocomplete>
+              <m3e-form-field class="mt-4">
+                <label slot="label" for="project-kind">Project kind</label>
+                <m3e-select id="project-kind">
+                  <m3e-optgroup label="Frontend">
+                    <m3e-option selected value="portfolio">Portfolio</m3e-option>
+                    <m3e-option value="dashboard">Dashboard</m3e-option>
+                  </m3e-optgroup>
+                  <m3e-option value="content">Content system</m3e-option>
+                </m3e-select>
+              </m3e-form-field>
+              <m3e-form-field class="mt-4">
+                <label slot="label" for="project-date">Start window</label>
+                <m3e-datepicker id="project-date" value="2026-05-18"></m3e-datepicker>
+                <m3e-datepicker-toggle slot="trailing-icon" for="project-date"></m3e-datepicker-toggle>
+              </m3e-form-field>
+              <m3e-calendar class="mt-4"></m3e-calendar>
+            </m3e-content-pane>
           </div>
-          <div class="mesh-card rounded-lg p-6">
-            <Zap class="mb-6 text-[color:var(--accent-2)]" size={28} />
-            <h3 class="text-xl font-black text-[color:var(--text)]">Performance</h3>
-            <p class="mt-3 text-sm leading-7 text-[color:var(--muted)]">Static-first pages, minimal client JavaScript, and carefully scoped component imports.</p>
+        </section>
+
+        <section id="components" class="shell canonical-section scroll-mt-28">
+          <div class="section-kicker">
+            <p class="eyebrow">M3E component system</p>
+            <h2 class="section-title">Interactive controls, overlays, and primitives.</h2>
           </div>
-        </div>
-      </div>
 
-      <m3e-chip-set class="mt-8" role="group" aria-label="Skills">
-        {skills.map((skill) => <m3e-assist-chip variant="elevated">{skill}</m3e-assist-chip>)}
-      </m3e-chip-set>
-    </section>
+          <div class="component-grid">
+            <m3e-card variant="outlined">
+              <div class="p-5">
+                <m3e-heading variant="title" size="medium">Inputs</m3e-heading>
+                <div class="mt-5 grid gap-4">
+                  <m3e-checkbox checked>Accessible build</m3e-checkbox>
+                  <m3e-switch selected>Available for work</m3e-switch>
+                  <m3e-radio-group value="remote">
+                    <m3e-radio value="remote">Remote</m3e-radio>
+                    <m3e-radio value="onsite">On site</m3e-radio>
+                  </m3e-radio-group>
+                  <m3e-slider value="72" min="0" max="100">
+                    <m3e-slider-thumb value="72"></m3e-slider-thumb>
+                  </m3e-slider>
+                  <m3e-textarea-autosize placeholder="Project notes">Ship a refined portfolio with full M3E coverage.</m3e-textarea-autosize>
+                </div>
+              </div>
+            </m3e-card>
 
-    <section id="process" class="shell scroll-mt-28 py-16 md:py-24">
-      <div class="mb-9 max-w-3xl">
-        <p class="eyebrow mb-4">Process</p>
-        <h2 class="section-title">From product intent to reliable interface.</h2>
-      </div>
+            <m3e-card variant="outlined">
+              <div class="p-5">
+                <m3e-heading variant="title" size="medium">Navigation and lists</m3e-heading>
+                <m3e-list class="mt-4">
+                  <m3e-list-item>
+                    <m3e-icon slot="icon" name="check_circle"></m3e-icon>
+                    Theme system
+                    <span slot="supporting-text">Dark, light, and FOUC-aware bootstrapping</span>
+                    <m3e-list-action slot="trailing"><m3e-icon-button><m3e-icon name="open_in_new"></m3e-icon></m3e-icon-button></m3e-list-action>
+                  </m3e-list-item>
+                  <m3e-expandable-list-item open>
+                    <m3e-icon slot="icon" name="account_tree"></m3e-icon>
+                    Component depth
+                    <m3e-list-item>Form controls</m3e-list-item>
+                    <m3e-list-item>Overlays</m3e-list-item>
+                  </m3e-expandable-list-item>
+                  <m3e-action-list>
+                    <m3e-list-item-button>Open audit</m3e-list-item-button>
+                    <m3e-list-item-button>Review spacing</m3e-list-item-button>
+                  </m3e-action-list>
+                </m3e-list>
+                <m3e-tree class="mt-4">
+                  <m3e-tree-item expanded>Portfolio
+                    <m3e-tree-item>Feed</m3e-tree-item>
+                    <m3e-tree-item>List-detail</m3e-tree-item>
+                    <m3e-tree-item>Supporting pane</m3e-tree-item>
+                  </m3e-tree-item>
+                </m3e-tree>
+              </div>
+            </m3e-card>
 
-      <div class="grid gap-4 md:grid-cols-3">
-        {
-          process.map((item) => (
-            <article class="rounded-lg border border-[color:var(--line)] bg-[color:var(--panel)] p-6">
-              <p class="text-sm font-black text-[color:var(--warm)]">{item.step}</p>
-              <h3 class="mt-8 text-xl font-black text-[color:var(--text)]">{item.title}</h3>
-              <p class="mt-4 text-sm leading-7 text-[color:var(--muted)]">{item.body}</p>
-            </article>
-          ))
-        }
-      </div>
-    </section>
+            <m3e-card variant="outlined">
+              <div class="p-5">
+                <m3e-heading variant="title" size="medium">Choice surfaces</m3e-heading>
+                <m3e-segmented-button class="mt-4">
+                  <m3e-button-segment selected>Design</m3e-button-segment>
+                  <m3e-button-segment>Build</m3e-button-segment>
+                  <m3e-button-segment>Ship</m3e-button-segment>
+                </m3e-segmented-button>
+                <m3e-filter-chip-set class="mt-4">
+                  <m3e-filter-chip selected>Astro</m3e-filter-chip>
+                  <m3e-filter-chip>Tailwind</m3e-filter-chip>
+                  <m3e-filter-chip>M3E</m3e-filter-chip>
+                </m3e-filter-chip-set>
+                <m3e-input-chip-set class="mt-4">
+                  <m3e-input-chip>Performance</m3e-input-chip>
+                  <m3e-input-chip>Accessibility</m3e-input-chip>
+                </m3e-input-chip-set>
+                <m3e-chip-set class="mt-4">
+                  <m3e-suggestion-chip>Case study</m3e-suggestion-chip>
+                  <m3e-chip><m3e-icon slot="icon" name="palette"></m3e-icon>Visual system</m3e-chip>
+                </m3e-chip-set>
+              </div>
+            </m3e-card>
 
-    <section id="contact" class="shell scroll-mt-28 py-16 md:py-24">
-      <div class="mesh-card grid gap-8 rounded-lg p-6 md:grid-cols-[1fr_0.7fr] md:p-8">
-        <div>
-          <p class="eyebrow mb-4">Contact</p>
-          <h2 class="section-title max-w-3xl">Need a portfolio, landing page, or product UI?</h2>
-          <p class="mt-5 max-w-2xl leading-8 text-[color:var(--muted)]">
-            Send the project context, timeline, and the rough result you want. I will turn it into a clean implementation plan.
-          </p>
-        </div>
-        <div class="flex flex-col justify-end gap-3">
-          <m3e-button href={`mailto:${profile.email}`} variant="filled" size="large">
-            Email {profile.name}
-            <Mail slot="trailing-icon" size={18} />
-          </m3e-button>
-          <div class="flex items-center gap-3 rounded-lg border border-[color:var(--line)] bg-[color:var(--panel-strong)] p-4 text-sm text-[color:var(--muted)]">
-            <BadgeCheck class="text-[color:var(--accent)]" size={18} />
-            Available for focused frontend builds
+            <m3e-card variant="outlined">
+              <div class="p-5">
+                <m3e-heading variant="title" size="medium">Overlays</m3e-heading>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <m3e-button variant="tonal"><m3e-dialog-trigger for="case-dialog">Dialog</m3e-dialog-trigger></m3e-button>
+                  <m3e-button variant="outlined"><m3e-bottom-sheet-trigger for="brief-sheet">Brief sheet</m3e-bottom-sheet-trigger></m3e-button>
+                  <m3e-icon-button aria-label="Tooltip target" id="tooltip-target"><m3e-icon name="info"></m3e-icon></m3e-icon-button>
+                  <m3e-tooltip for="tooltip-target">M3E tooltip attached to an icon button.</m3e-tooltip>
+                  <m3e-rich-tooltip for="tooltip-target">
+                    <span slot="headline">Component depth</span>
+                    A richer tooltip can carry guidance and a compact action.
+                    <m3e-rich-tooltip-action slot="action">Open</m3e-rich-tooltip-action>
+                  </m3e-rich-tooltip>
+                </div>
+                <m3e-fab-menu class="mt-6">
+                  <m3e-fab-menu-trigger><m3e-icon name="add"></m3e-icon></m3e-fab-menu-trigger>
+                  <m3e-fab-menu-item><m3e-icon slot="icon" name="mail"></m3e-icon>Email</m3e-fab-menu-item>
+                  <m3e-fab-menu-item><m3e-icon slot="icon" name="download"></m3e-icon>Resume</m3e-fab-menu-item>
+                </m3e-fab-menu>
+              </div>
+            </m3e-card>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <Footer />
+          <m3e-dialog id="case-dialog">
+            <m3e-heading slot="headline" variant="title" size="large">Case study request</m3e-heading>
+            <p>Dialog, action rows, and form primitives are registered through M3E.</p>
+            <m3e-dialog-action slot="actions">Close</m3e-dialog-action>
+          </m3e-dialog>
+
+          <m3e-bottom-sheet id="brief-sheet">
+            <m3e-heading slot="header" variant="title" size="large">Project brief</m3e-heading>
+            <p>Bottom sheets work well for compact mobile actions and progressive disclosure.</p>
+            <m3e-bottom-sheet-action>Send brief</m3e-bottom-sheet-action>
+          </m3e-bottom-sheet>
+
+          <m3e-snackbar open>Portfolio system updated with M3E components.</m3e-snackbar>
+
+          <m3e-slide-group class="mt-8">
+            {componentTags.map((tag) => (
+              <m3e-slide><m3e-assist-chip variant="outlined">m3e-{tag}</m3e-assist-chip></m3e-slide>
+            ))}
+          </m3e-slide-group>
+
+          <div class="foundation-strip" aria-label="M3E low level primitives">
+            <m3e-shape></m3e-shape>
+            <m3e-skeleton></m3e-skeleton>
+            <m3e-collapsible open>Collapsible capability</m3e-collapsible>
+            <m3e-elevation></m3e-elevation>
+            <m3e-focus-ring></m3e-focus-ring>
+            <m3e-state-layer></m3e-state-layer>
+            <m3e-ripple></m3e-ripple>
+            <m3e-drawer-toggle for="page-scroll"></m3e-drawer-toggle>
+            <m3e-floating-panel>
+              <m3e-option-panel>
+                <m3e-option>Floating option</m3e-option>
+              </m3e-option-panel>
+            </m3e-floating-panel>
+            <m3e-paginator page="1" page-size="10" total="42"></m3e-paginator>
+            <m3e-focus-trap></m3e-focus-trap>
+            <m3e-scroll-container>
+              <m3e-text-overflow>Long portfolio system text that demonstrates overflow handling.</m3e-text-overflow>
+              <m3e-text-highlight query="M3E">M3E component coverage</m3e-text-highlight>
+            </m3e-scroll-container>
+            <m3e-pseudo-checkbox checked></m3e-pseudo-checkbox>
+            <m3e-pseudo-radio checked></m3e-pseudo-radio>
+            <m3e-month-view></m3e-month-view>
+            <m3e-year-view></m3e-year-view>
+            <m3e-multi-year-view></m3e-multi-year-view>
+          </div>
+        </section>
+
+        <section id="contact" class="shell canonical-section scroll-mt-28">
+          <m3e-card variant="elevated">
+            <div class="contact-panel">
+              <div>
+                <p class="eyebrow mb-4">Contact</p>
+                <h2 class="section-title max-w-3xl">Need a portfolio, landing page, or product UI?</h2>
+                <p class="mt-5 max-w-2xl leading-8 text-[color:var(--muted)]">
+                  Send the project context, timeline, and rough result you want. I will turn it into a clean implementation plan.
+                </p>
+              </div>
+              <div class="flex flex-col justify-end gap-3">
+                <m3e-button href={`mailto:${profile.email}`} variant="filled" size="large">
+                  Email {profile.name}
+                  <Mail slot="trailing-icon" size={18} />
+                </m3e-button>
+                <m3e-content-pane>
+                  <div class="flex items-center gap-3 text-sm text-[color:var(--muted)]">
+                    <BadgeCheck class="text-[color:var(--accent)]" size={18} />
+                    Available for focused frontend builds
+                  </div>
+                </m3e-content-pane>
+              </div>
+            </div>
+          </m3e-card>
+        </section>
+
+        <m3e-toc class="shell mb-12">
+          <m3e-toc-item href="#feed">Feed</m3e-toc-item>
+          <m3e-toc-item href="#list-detail">List detail</m3e-toc-item>
+          <m3e-toc-item href="#supporting">Supporting pane</m3e-toc-item>
+          <m3e-toc-item href="#components">Components</m3e-toc-item>
+        </m3e-toc>
+
+        <Footer />
+      </main>
+    </m3e-drawer-container>
+  </m3e-theme>
 </Layout>
